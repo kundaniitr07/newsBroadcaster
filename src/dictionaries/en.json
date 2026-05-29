@@ -1,0 +1,40 @@
+{
+  "siteName": "Gram Samachar",
+  "tagline": "News for small cities, towns, and villages",
+  "nav": {
+    "home": "Home",
+    "india": "India",
+    "world": "World",
+    "sports": "Sports",
+    "entertainment": "Entertainment",
+    "business": "Business",
+    "technology": "Technology",
+    "local": "Local"
+  },
+  "homepage": {
+    "topStories": "Top Stories",
+    "latest": "Latest News",
+    "readMore": "Read more"
+  },
+  "article": {
+    "publishedOn": "Published",
+    "by": "by",
+    "source": "Source",
+    "relatedStories": "Related Stories",
+    "readInEnglish": "Read in English",
+    "readInHindi": "हिंदी में पढ़ें"
+  },
+  "footer": {
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "copyright": "All rights reserved"
+  },
+  "common": {
+    "loading": "Loading...",
+    "notFound": "Page not found",
+    "backHome": "Back to home",
+    "switchLanguage": "हिं"
+  }
+}

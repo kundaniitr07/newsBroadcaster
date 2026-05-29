@@ -1,0 +1,40 @@
+{
+  "siteName": "ग्राम समाचार",
+  "tagline": "छोटे शहरों, कस्बों और गाँवों के लिए समाचार",
+  "nav": {
+    "home": "होम",
+    "india": "भारत",
+    "world": "दुनिया",
+    "sports": "खेल",
+    "entertainment": "मनोरंजन",
+    "business": "व्यापार",
+    "technology": "तकनीक",
+    "local": "स्थानीय"
+  },
+  "homepage": {
+    "topStories": "मुख्य समाचार",
+    "latest": "ताज़ा खबरें",
+    "readMore": "और पढ़ें"
+  },
+  "article": {
+    "publishedOn": "प्रकाशित",
+    "by": "द्वारा",
+    "source": "स्रोत",
+    "relatedStories": "संबंधित खबरें",
+    "readInEnglish": "Read in English",
+    "readInHindi": "हिंदी में पढ़ें"
+  },
+  "footer": {
+    "about": "हमारे बारे में",
+    "contact": "संपर्क",
+    "privacy": "गोपनीयता",
+    "terms": "शर्तें",
+    "copyright": "सर्वाधिकार सुरक्षित"
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "notFound": "पृष्ठ नहीं मिला",
+    "backHome": "होम पर वापस जाएँ",
+    "switchLanguage": "EN"
+  }
+}
