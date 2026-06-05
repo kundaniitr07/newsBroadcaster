@@ -15,7 +15,7 @@ export default async function LoginPage() {
           </div>
           <h1 className="text-xl font-bold">Admin sign in</h1>
           <p className="text-sm text-[var(--color-muted)] mt-1">
-            Gram Samachar content management
+            Gram Prahari content management
           </p>
         </div>
         <LoginForm />

@@ -1,5 +1,6 @@
 import "server-only";
 import * as cheerio from "cheerio";
+import type { AnyNode } from "domhandler";
 import type { Locale } from "../types";
 
 export interface ScrapedArticle {
@@ -14,7 +15,7 @@ export interface ScrapedArticle {
 }
 
 const UA =
-  "GramSamacharBot/1.0 (+https://gramsamachar.example; news scraping for review)";
+  "GramPrahariBot/1.0 (+https://gramprahari.example; news scraping for review)";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -56,7 +57,7 @@ function detectLocale(
   return undefined;
 }
 
-function bestArticleRoot($: cheerio.CheerioAPI): cheerio.Cheerio<cheerio.Element> {
+function bestArticleRoot($: cheerio.CheerioAPI): cheerio.Cheerio<AnyNode> {
   const candidates = [
     "article",
     "[role='article']",
@@ -77,7 +78,7 @@ function bestArticleRoot($: cheerio.CheerioAPI): cheerio.Cheerio<cheerio.Element
 
 function extractParagraphs(
   $: cheerio.CheerioAPI,
-  root: cheerio.Cheerio<cheerio.Element>
+  root: cheerio.Cheerio<AnyNode>
 ): string[] {
   const NOISE_RE =
     /^(advertisement|sponsored|related|follow us|share this|cookie|subscribe|sign up|©|copyright)/i;

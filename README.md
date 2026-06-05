@@ -1,3 +1,3 @@
-# newsBroadcaster
+# Gram Prahari (ग्राम प्रहरी)
 
-This is a news brodcaster for small city, town, viallges.
+A bilingual (Hindi + English) news portal for small cities, towns, and villages.

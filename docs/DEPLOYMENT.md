@@ -1,4 +1,4 @@
-# AWS Deployment Guide — newsBroadcaster
+# AWS Deployment Guide — Gram Prahari
 
 **Status:** Draft v1
 **Date:** 2026-05-29
@@ -38,7 +38,7 @@ What does **not** change:
 ```
                       ┌────────────────────────────────────┐
                       │              CloudFront            │
-                      │  /, /hi/*, /en/*, /admin/*, /api/* │
+                      │   /, /en/*, /admin/*, /api/*       │
                       └────────────────┬───────────────────┘
                                        │
             ┌──────────────────────────┴──────────────────────────┐
@@ -121,7 +121,7 @@ The `nb-web` Lambda can also handle `POST /api/ingest/run` (it's just a route in
 | Secrets Manager | `SESSION_SECRET`, `INGEST_SECRET`, `ANTHROPIC_API_KEY` |
 | CloudWatch Logs | All Lambda logs, 14-day retention |
 | CloudWatch Alarms | Lambda errors, DynamoDB throttles, ingestion failures |
-| Route 53 | DNS for `gramsamachar.example` |
+| Route 53 | DNS for `gramprahari.example` |
 | ACM (us-east-1) | TLS cert for CloudFront |
 | WAF (optional, Phase 1.5) | Rate limiting + managed bot rules |
 
@@ -203,7 +203,7 @@ Replace the local upload route at `src/app/api/upload/route.ts` with a pre-signe
 1. Client requests `POST /api/upload/sign` with the filename and MIME type.
 2. Server checks auth, returns a pre-signed PUT URL valid for 5 minutes.
 3. Client uploads directly to S3 (bypasses Lambda body-size limits, cheaper).
-4. Client uses the returned object URL (`https://media.gramsamachar.example/...`) as `heroImage`.
+4. Client uses the returned object URL (`https://media.gramprahari.example/...`) as `heroImage`.
 
 `ImageUploadField.tsx` changes minimally — same `<input type="file">` flow, but the POST target changes and the response includes a `signedUrl` for the actual upload.
 
@@ -299,7 +299,7 @@ USERS_TABLE=nb-users
 SOURCES_TABLE=nb-sources
 RUNS_TABLE=nb-runs
 MEDIA_BUCKET=nb-media-{acct}
-MEDIA_CDN_URL=https://media.gramsamachar.example
+MEDIA_CDN_URL=https://media.gramprahari.example
 SESSION_SECRET_NAME=nb/session-secret
 INGEST_SECRET_NAME=nb/ingest-secret
 ANTHROPIC_API_KEY_NAME=nb/anthropic-key
@@ -326,7 +326,7 @@ npx sst bootstrap
 ```
 
 ### Step 2 — Configure domain
-- Request an ACM cert for `gramsamachar.example` and `*.gramsamachar.example` in `us-east-1` (CloudFront requires us-east-1 certs).
+- Request an ACM cert for `gramprahari.example` and `*.gramprahari.example` in `us-east-1` (CloudFront requires us-east-1 certs).
 - Create the Route 53 hosted zone if not done already.
 
 ### Step 3 — Deploy the data stack first
@@ -355,12 +355,13 @@ npx sst deploy --stage prod
 Provisions the OpenNext Lambda, CloudFront, and the ingest stack. First deploy takes 10-15 minutes (CloudFront propagation).
 
 ### Step 7 — DNS cutover
-Point `gramsamachar.example` to the CloudFront distribution (CNAME / Route 53 alias).
+Point `gramprahari.example` to the CloudFront distribution (CNAME / Route 53 alias).
 
 ### Step 8 — Smoke test
-- `curl -I https://gramsamachar.example/` → 307 → `/hi`
-- `curl -I https://gramsamachar.example/hi` → 200
-- Log in to `/admin/login`, create a draft, publish, verify on `/hi`.
+- `curl -I https://gramprahari.example/` → 200 (Hindi homepage)
+- `curl -I https://gramprahari.example/en` → 200 (English homepage)
+- `curl -I https://gramprahari.example/hi` → 301 → `/`
+- Log in to `/admin/login`, create a draft, publish, verify on `/`.
 - Trigger `POST /api/ingest/run` with the HMAC header and confirm new pending-review items.
 
 ### Step 9 — Enable the schedule

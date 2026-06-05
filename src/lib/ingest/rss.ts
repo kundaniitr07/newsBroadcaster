@@ -130,7 +130,7 @@ function normalizeItem(raw: Record<string, unknown>): ParsedItem {
 export async function fetchAndParseFeed(url: string): Promise<ParsedItem[]> {
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "GramSamacharBot/1.0 (+https://gramsamachar.example)",
+      "User-Agent": "GramPrahariBot/1.0 (+https://gramprahari.example)",
       Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml",
     },
   });

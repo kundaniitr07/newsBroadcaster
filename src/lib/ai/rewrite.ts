@@ -20,7 +20,7 @@ export interface RewriteOutput {
   usage: { inputTokens: number; outputTokens: number };
 }
 
-const SYSTEM_PROMPT = `You are an experienced news editor for Gram Samachar, a regional Indian news portal covering small cities, towns, and villages.
+const SYSTEM_PROMPT = `You are an experienced news editor for Gram Prahari, a regional Indian news portal covering small cities, towns, and villages.
 
 Your job is to rewrite or translate news content for publication. Two modes:
 

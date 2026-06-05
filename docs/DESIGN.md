@@ -1,4 +1,4 @@
-# newsBroadcaster — Design Document
+# Gram Prahari — Design Document
 
 **Status:** Draft v1
 **Date:** 2026-05-29

@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Admin — Gram Samachar",
+  title: "Admin — Gram Prahari",
   robots: { index: false, follow: false },
 };
 
