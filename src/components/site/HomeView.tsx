@@ -1,19 +1,12 @@
-import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CategoryStrip } from "@/components/CategoryStrip";
-import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { getDictionary } from "@/lib/dictionaries";
 import { getHomepageArticles } from "@/lib/articles";
-import { CATEGORY_IDS } from "@/lib/types";
+import { CATEGORY_IDS, type Locale } from "@/lib/types";
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
-  const { hero, topStories, byCategory } = await getHomepageArticles(lang);
+export async function HomeView({ locale }: { locale: Locale }) {
+  const dict = await getDictionary(locale);
+  const { hero, topStories, byCategory } = await getHomepageArticles(locale);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
@@ -36,7 +29,7 @@ export default async function HomePage({
       {CATEGORY_IDS.map((cat) => (
         <CategoryStrip
           key={cat}
-          locale={lang}
+          locale={locale}
           category={cat}
           label={dict.nav[cat]}
           articles={byCategory[cat] ?? []}

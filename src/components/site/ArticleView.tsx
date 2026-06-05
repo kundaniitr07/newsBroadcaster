@@ -2,63 +2,50 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/ArticleCard";
-import { getDictionary, hasLocale } from "@/lib/dictionaries";
+import { getDictionary } from "@/lib/dictionaries";
 import {
   getArticleBySlug,
   getLinkedArticle,
   getRelatedArticles,
 } from "@/lib/articles";
-import { CATEGORY_IDS, type CategoryId, type Locale } from "@/lib/types";
 import { formatDate } from "@/lib/format";
+import { localePath } from "@/lib/url";
+import { CATEGORY_IDS, type CategoryId, type Locale } from "@/lib/types";
 
 function isCategory(v: string): v is CategoryId {
   return (CATEGORY_IDS as string[]).includes(v);
 }
 
-export async function generateMetadata({
-  params,
+export async function ArticleView({
+  locale,
+  category,
+  slug,
 }: {
-  params: Promise<{ lang: string; category: string; slug: string }>;
+  locale: Locale;
+  category: string;
+  slug: string;
 }) {
-  const { lang, category, slug } = await params;
-  if (!hasLocale(lang) || !isCategory(category)) return {};
-  const article = await getArticleBySlug(lang, category, slug);
-  if (!article) return {};
-  return {
-    title: article.title,
-    description: article.summary,
-  };
-}
-
-export default async function ArticlePage({
-  params,
-}: {
-  params: Promise<{ lang: string; category: string; slug: string }>;
-}) {
-  const { lang, category, slug } = await params;
-  if (!hasLocale(lang)) notFound();
   if (!isCategory(category)) notFound();
-
-  const article = await getArticleBySlug(lang, category, slug);
+  const article = await getArticleBySlug(locale, category, slug);
   if (!article) notFound();
 
-  const dict = await getDictionary(lang);
+  const dict = await getDictionary(locale);
   const [linked, related] = await Promise.all([
     getLinkedArticle(article),
     getRelatedArticles(article, 3),
   ]);
 
-  const otherLocale: Locale = lang === "hi" ? "en" : "hi";
+  const otherLocale: Locale = locale === "hi" ? "en" : "hi";
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-6">
       <nav className="text-sm text-[var(--color-muted)]" aria-label="Breadcrumb">
-        <Link href={`/${lang}`} className="hover:text-[var(--color-accent)]">
+        <Link href={localePath(locale)} className="hover:text-[var(--color-accent)]">
           {dict.nav.home}
         </Link>
         <span className="mx-2">›</span>
         <Link
-          href={`/${lang}/${category}`}
+          href={localePath(locale, category)}
           className="hover:text-[var(--color-accent)]"
         >
           {dict.nav[category]}
@@ -73,12 +60,15 @@ export default async function ArticlePage({
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--color-muted)]">
         <span>
-          {dict.article.by} <strong className="text-[var(--color-foreground)]">{article.authorName}</strong>
+          {dict.article.by}{" "}
+          <strong className="text-[var(--color-foreground)]">
+            {article.authorName}
+          </strong>
         </span>
-        <span>{formatDate(article.publishedAt, lang)}</span>
+        <span>{formatDate(article.publishedAt, locale)}</span>
         {linked && (
           <Link
-            href={`/${otherLocale}/${linked.category}/${linked.slug}`}
+            href={localePath(otherLocale, linked.category, linked.slug)}
             className="ml-auto inline-block border border-[var(--color-border)] px-2 py-0.5 rounded hover:bg-[var(--color-surface)]"
           >
             {otherLocale === "en"
@@ -146,4 +136,15 @@ export default async function ArticlePage({
       )}
     </article>
   );
+}
+
+export async function articleMetadata(
+  locale: Locale,
+  category: string,
+  slug: string
+) {
+  if (!isCategory(category)) return {};
+  const article = await getArticleBySlug(locale, category, slug);
+  if (!article) return {};
+  return { title: article.title, description: article.summary };
 }

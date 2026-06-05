@@ -43,7 +43,7 @@ export function Sidebar({ user }: Props) {
           </button>
         </form>
         <Link
-          href="/hi"
+          href="/"
           target="_blank"
           className="block mt-1 px-3 py-1.5 rounded hover:bg-[var(--color-surface)] text-[var(--color-muted)] text-xs"
         >

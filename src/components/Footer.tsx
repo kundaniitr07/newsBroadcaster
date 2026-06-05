@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/types";
+import { localePath } from "@/lib/url";
 
 interface Props {
   locale: Locale;
@@ -16,10 +17,10 @@ export function Footer({ locale, dict }: Props) {
             {dict.siteName}
           </div>
           <nav className="flex flex-wrap gap-4">
-            <Link href={`/${locale}`}>{dict.footer.about}</Link>
-            <Link href={`/${locale}`}>{dict.footer.contact}</Link>
-            <Link href={`/${locale}`}>{dict.footer.privacy}</Link>
-            <Link href={`/${locale}`}>{dict.footer.terms}</Link>
+            <Link href={localePath(locale)}>{dict.footer.about}</Link>
+            <Link href={localePath(locale)}>{dict.footer.contact}</Link>
+            <Link href={localePath(locale)}>{dict.footer.privacy}</Link>
+            <Link href={localePath(locale)}>{dict.footer.terms}</Link>
           </nav>
         </div>
         <div className="mt-6 text-xs">

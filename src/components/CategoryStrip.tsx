@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArticleCard } from "./ArticleCard";
 import type { Article, CategoryId, Locale } from "@/lib/types";
+import { localePath } from "@/lib/url";
 
 interface Props {
   locale: Locale;
@@ -15,7 +16,7 @@ export function CategoryStrip({ locale, category, label, articles }: Props) {
     <section className="mt-10">
       <div className="flex items-center justify-between mb-4 pb-2 border-b-2 border-[var(--color-accent)]">
         <h2 className="text-xl font-bold">
-          <Link href={`/${locale}/${category}`} className="hover:text-[var(--color-accent)]">
+          <Link href={localePath(locale, category)} className="hover:text-[var(--color-accent)]">
             {label}
           </Link>
         </h2>

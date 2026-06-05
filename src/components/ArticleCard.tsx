@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/lib/types";
+import { localePath } from "@/lib/url";
 
 type Variant = "hero" | "standard" | "compact" | "row";
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 export function ArticleCard({ article, variant = "standard", priority = false }: Props) {
-  const href = `/${article.locale}/${article.category}/${article.slug}`;
+  const href = localePath(article.locale, article.category, article.slug);
 
   if (variant === "hero") {
     return (

@@ -6,6 +6,7 @@ import { ImageUploadField } from "./ImageUploadField";
 import type { Article, CategoryId, Locale } from "@/lib/types";
 import type { ArticleFormState } from "@/lib/articles/actions";
 import { CATEGORY_IDS } from "@/lib/types";
+import { localePath } from "@/lib/url";
 import type { UserRole } from "@/lib/repo/users-repo";
 
 const CATEGORY_LABELS: Record<CategoryId, { hi: string; en: string }> = {
@@ -281,7 +282,7 @@ export function ArticleForm({
         )}
         {mode === "edit" && defaults?.status === "published" && defaults.locale && (
           <Link
-            href={`/${defaults.locale}/${defaults.category}/${defaults.slug}`}
+            href={localePath(defaults.locale, defaults.category, defaults.slug)}
             target="_blank"
             className="text-sm text-[var(--color-accent)] underline ml-auto"
           >
